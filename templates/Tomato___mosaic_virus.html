@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomato - Mosaic Virus</title>
+ <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>Tomato - Mosaic Virus</header>
+    <main>
+        <section>
+            <h2>What is Mosaic Virus on Tomato?</h2>
+            <p>Mosaic Virus is a viral disease caused by several strains of the <em>Tomato mosaic virus (ToMV)</em>, leading to yellow and green mosaic patterns on the leaves of tomato plants, stunting their growth.</p>
+            <img src="{{url_for('static',filename = 'images/Tomatomosaicvirus.jpg' )}}" alt="Tomatomosaicvirus" style="width:500px;height:500px;">
+      </section>
+        <section>
+            <h2>Symptoms of Mosaic Virus</h2>
+            <ul>
+                <li>Yellow or light green mosaic patterns on the leaves.</li>
+                <li>Deformed, smaller leaves and reduced fruit size.</li>
+                <li>Stunted plant growth and poor fruit set.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Causes</h2>
+<ul>
+    <li>Planting susceptible tomato varieties that are prone to viral infections.</li>
+    <li>Infected plants left in the field, contributing to virus spread.</li>
+    <li>Aphids and other insects acting as vectors to transmit the virus.</li>
+</ul>
+
+        </section>
+    </main>
+    <footer>
+        <p>For more information, consult agricultural extension services or plant pathologists.</p>
+    </footer>
+</body>
+</html>

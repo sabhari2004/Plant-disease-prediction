@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomato - Early Blight</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>Tomato - Early Blight</header>
+    <main>
+        <section>
+            <h2>What is Early Blight on Tomato?</h2>
+            <p>Early Blight is a fungal disease caused by <em>Alternaria solani</em>, which causes dark spots with concentric rings on tomato leaves, affecting plant health and yield.</p>
+           <img src="{{url_for('static',filename = 'images/TomatoEarlyblight.jpg' )}}" alt="TomatoEarlyblight" style="width:500px;height:500px;">
+     </section>
+        <section>
+            <h2>Symptoms of Early Blight</h2>
+            <ul>
+                <li>Dark, circular spots with concentric rings on lower leaves.</li>
+                <li>Yellowing of the leaves around the spots.</li>
+                <li>Premature leaf drop, leading to reduced photosynthesis.</li>
+            </ul>
+        </section>
+        <section>
+           <h2>Causes</h2>
+<ul>
+    <li>Presence of affected leaves left on the plant, spreading disease.</li>
+    <li>Failure to apply effective fungicides, allowing fungal growth.</li>
+    <li>Lack of crop rotation and excessive overhead irrigation promoting disease spread.</li>
+</ul>
+
+        </section>
+    </main>
+    <footer>
+        <p>For more information, consult agricultural extension services or plant pathologists.</p>
+    </footer>
+</body>
+</html>

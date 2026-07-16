@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomato - Target Spot</title>
+ <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>Tomato - Target Spot</header>
+    <main>
+        <section>
+            <h2>What is Target Spot on Tomato?</h2>
+            <p>Target Spot is a fungal disease caused by <em> Corynespora cassiicola</em> that leads to circular, dark lesions with concentric rings on tomato leaves, reducing plant health.</p>
+            <img src="{{url_for('static',filename = 'images/TomatoTargetSpot.jpg' )}}" alt="TomatoTargetSpot" style="width:500px;height:500px;">
+     </section>
+        <section>
+            <h2>Symptoms of Target Spot</h2>
+            <ul>
+                <li>Small, circular lesions with concentric rings on the leaves.</li>
+                <li>Yellowing around the spots.</li>
+                <li>Early leaf drop, weakening the plant.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Causes</h2>
+<ul>
+    <li>Failure to apply appropriate fungicides, allowing fungal infections to spread.</li>
+    <li>Affected leaves left on the plant, contributing to the spread of disease.</li>
+    <li>Poor spacing and wet foliage promoting the development of fungal infections.</li>
+</ul>
+
+        </section>
+    </main>
+    <footer>
+        <p>For more information, consult agricultural extension services or plant pathologists.</p>
+    </footer>
+</body>
+</html>

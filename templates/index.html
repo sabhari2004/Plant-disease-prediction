@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeafGuard AI - Plant Leaf Disease Detection</title>
+    <meta name="description" content="AI-powered plant leaf disease detection. Upload a leaf image to instantly identify diseases across 38 crop types.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --green-dark:  #0d3b1e;
+            --green-mid:   #1a5c33;
+            --green-light: #2d8a52;
+            --accent:      #4ade80;
+            --accent2:     #86efac;
+            --gold:        #fbbf24;
+            --white:       #f0fdf4;
+            --glass-bg:    rgba(255,255,255,0.06);
+            --glass-border:rgba(255,255,255,0.14);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 20% 20%, #0d3b1e 0%, #071a0e 50%, #030d06 100%);
+            color: #e2f5e9;
+            overflow-x: hidden;
+        }
+
+        /* Animated background orbs */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            pointer-events: none;
+            animation: drift 12s ease-in-out infinite alternate;
+        }
+        body::before {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, #4ade80, transparent);
+            top: -200px; left: -100px;
+        }
+        body::after {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, #16a34a, transparent);
+            bottom: -150px; right: -100px;
+            animation-delay: -6s;
+        }
+        @keyframes drift {
+            from { transform: translate(0,0) scale(1); }
+            to   { transform: translate(40px, 30px) scale(1.1); }
+        }
+
+        /* ── NAVBAR ── */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 3rem;
+            background: rgba(13,59,30,0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo {
+            font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .logo span { font-weight: 300; }
+        .nav-badge {
+            background: linear-gradient(135deg, #16a34a, #4ade80);
+            color: #071a0e; font-size: 0.72rem; font-weight: 700;
+            padding: 4px 12px; border-radius: 999px; letter-spacing: 0.05em;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+        .hero-text h1 {
+            font-size: 3.4rem; font-weight: 800; line-height: 1.1;
+            margin-bottom: 1.2rem;
+        }
+        .hero-text h1 .highlight {
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-text p {
+            font-size: 1.1rem; color: #a7d5b3; line-height: 1.7;
+            margin-bottom: 2rem; max-width: 480px;
+        }
+        .stats {
+            display: flex; gap: 2rem; flex-wrap: wrap;
+        }
+        .stat-item { text-align: center; }
+        .stat-item .num {
+            font-size: 2rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .stat-item .lbl { font-size: 0.78rem; color: #6dab7e; text-transform: uppercase; letter-spacing: 0.06em; }
+
+        /* ── UPLOAD CARD ── */
+        .upload-card {
+            background: var(--glass-bg);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(24px);
+            box-shadow: 0 32px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .upload-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12);
+        }
+        .card-title {
+            font-size: 1.4rem; font-weight: 700; margin-bottom: 0.4rem;
+            display: flex; align-items: center; gap: 0.6rem;
+        }
+        .card-title .icon { font-size: 1.6rem; }
+        .card-sub { font-size: 0.9rem; color: #7bb98a; margin-bottom: 1.8rem; }
+
+        /* Drop zone */
+        .drop-zone {
+            border: 2px dashed rgba(74,222,128,0.4);
+            border-radius: 16px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(74,222,128,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+        .drop-zone:hover, .drop-zone.dragging {
+            border-color: var(--accent);
+            background: rgba(74,222,128,0.08);
+        }
+        .drop-zone input[type="file"] {
+            position: absolute; inset: 0;
+            opacity: 0; cursor: pointer; width: 100%; height: 100%;
+        }
+        .drop-icon { font-size: 3rem; margin-bottom: 0.8rem; display: block; }
+        .drop-main { font-size: 1rem; font-weight: 600; color: var(--accent2); margin-bottom: 0.3rem; }
+        .drop-sub  { font-size: 0.82rem; color: #6dab7e; }
+
+        /* Preview */
+        #preview-wrap { margin-top: 1.2rem; display: none; }
+        #img-preview {
+            width: 100%; max-height: 200px; object-fit: cover;
+            border-radius: 12px; border: 1.5px solid var(--glass-border);
+        }
+        .preview-name { font-size: 0.82rem; color: #7bb98a; margin-top: 0.5rem; }
+
+        /* Submit button */
+        .btn-predict {
+            width: 100%; margin-top: 1.5rem;
+            padding: 1rem 2rem;
+            font-size: 1.05rem; font-weight: 700; font-family: 'Inter', sans-serif;
+            border: none; border-radius: 14px; cursor: pointer;
+            background: linear-gradient(135deg, #16a34a, #4ade80);
+            color: #071a0e;
+            box-shadow: 0 8px 30px rgba(74,222,128,0.35);
+            transition: all 0.25s ease;
+            display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+        }
+        .btn-predict:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 40px rgba(74,222,128,0.5);
+            background: linear-gradient(135deg, #4ade80, #fbbf24);
+        }
+        .btn-predict:active { transform: translateY(0); }
+        .btn-predict .spinner {
+            display: none; width: 20px; height: 20px;
+            border: 2px solid rgba(7,26,14,0.3);
+            border-top-color: #071a0e;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── FEATURES ── */
+        .features {
+            max-width: 1200px; margin: 0 auto 4rem; padding: 0 2rem;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+        }
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px; padding: 1.8rem;
+            backdrop-filter: blur(16px);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .feature-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .feat-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+        .feat-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--accent2); }
+        .feat-desc  { font-size: 0.85rem; color: #7bb98a; line-height: 1.6; }
+
+        /* ── CROPS BANNER ── */
+        .crops-banner {
+            text-align: center; padding: 2rem;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.02);
+            margin-bottom: 3rem;
+        }
+        .crops-banner p { font-size: 0.82rem; color: #6dab7e; margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+        .crops-list {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;
+        }
+        .crop-tag {
+            background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2);
+            border-radius: 999px; padding: 4px 14px;
+            font-size: 0.78rem; color: var(--accent2); font-weight: 500;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center; padding: 2rem;
+            color: #4a7d56; font-size: 0.82rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        footer strong { color: var(--accent); }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+            .hero-text h1 { font-size: 2.4rem; }
+            .features { grid-template-columns: 1fr; }
+            nav { padding: 1rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">Leaf<span>Guard</span> AI</div>
+    <div class="nav-badge">LIVE DEMO</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Detect Plant<br><span class="highlight">Leaf Diseases</span><br>Instantly</h1>
+        <p>Upload a leaf image and our CNN model will classify it across <strong>38 disease categories</strong> spanning 14 crop species — in under a second.</p>
+        <div class="stats">
+            <div class="stat-item"><div class="num">38</div><div class="lbl">Disease Classes</div></div>
+            <div class="stat-item"><div class="num">14</div><div class="lbl">Crop Species</div></div>
+            <div class="stat-item"><div class="num">54K+</div><div class="lbl">Training Images</div></div>
+        </div>
+    </div>
+
+    <!-- UPLOAD CARD -->
+    <div class="upload-card">
+        <div class="card-title"><span class="icon">🌿</span> Analyze Your Leaf</div>
+        <p class="card-sub">Drag & drop or browse to upload a leaf photo</p>
+
+        <form id="predict-form" action="/predict" method="post" enctype="multipart/form-data">
+            <div class="drop-zone" id="drop-zone">
+                <input type="file" name="image" id="file-input" accept="image/*" required>
+                <span class="drop-icon">🍃</span>
+                <div class="drop-main">Drop your leaf image here</div>
+                <div class="drop-sub">PNG, JPG, JPEG, WebP · max 16 MB</div>
+            </div>
+
+            <div id="preview-wrap">
+                <img id="img-preview" src="#" alt="Preview">
+                <div class="preview-name" id="file-name"></div>
+            </div>
+
+            <button type="submit" class="btn-predict" id="btn-predict">
+                <div class="spinner" id="spinner"></div>
+                <span id="btn-text">🔍 Predict Disease</span>
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- CROPS BANNER -->
+<div class="crops-banner">
+    <p>Supported Crops</p>
+    <div class="crops-list">
+        <span class="crop-tag">🍎 Apple</span>
+        <span class="crop-tag">🫐 Blueberry</span>
+        <span class="crop-tag">🍒 Cherry</span>
+        <span class="crop-tag">🌽 Corn</span>
+        <span class="crop-tag">🍇 Grape</span>
+        <span class="crop-tag">🍊 Orange</span>
+        <span class="crop-tag">🍑 Peach</span>
+        <span class="crop-tag">🫑 Pepper</span>
+        <span class="crop-tag">🥔 Potato</span>
+        <span class="crop-tag">🍓 Strawberry</span>
+        <span class="crop-tag">🍅 Tomato</span>
+        <span class="crop-tag">🌱 Soybean</span>
+        <span class="crop-tag">🍋 Squash</span>
+        <span class="crop-tag">🫐 Raspberry</span>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="feature-card">
+        <div class="feat-icon">🧠</div>
+        <div class="feat-title">CNN Deep Learning</div>
+        <div class="feat-desc">A 3-layer Convolutional Neural Network trained on 54,303 PlantVillage images achieves high accuracy in classifying 38 disease states.</div>
+    </div>
+    <div class="feature-card">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">Real-Time Inference</div>
+        <div class="feat-desc">Images are resized to 128×128, normalized, and passed through the model in milliseconds. Predictions are instant.</div>
+    </div>
+    <div class="feature-card">
+        <div class="feat-icon">💊</div>
+        <div class="feat-title">Treatment Guidance</div>
+        <div class="feat-desc">Each prediction links to a detailed page describing the disease, its symptoms, causes, and recommended remedies.</div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Built with <strong>Python Flask</strong> · <strong>TensorFlow / Keras</strong> · <strong>PlantVillage Dataset</strong> &nbsp;|&nbsp; Plant Leaf Disease Prediction &copy; 2024</p>
+</footer>
+
+<script>
+    const dropZone  = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const preview   = document.getElementById('img-preview');
+    const prevWrap  = document.getElementById('preview-wrap');
+    const fileName  = document.getElementById('file-name');
+    const form      = document.getElementById('predict-form');
+    const btn       = document.getElementById('btn-predict');
+    const spinner   = document.getElementById('spinner');
+    const btnText   = document.getElementById('btn-text');
+
+    function showPreview(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => { preview.src = e.target.result; };
+        reader.readAsDataURL(file);
+        fileName.textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+        prevWrap.style.display = 'block';
+    }
+
+    fileInput.addEventListener('change', () => showPreview(fileInput.files[0]));
+
+    ['dragenter','dragover'].forEach(ev => {
+        dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('dragging'); });
+    });
+    ['dragleave','drop'].forEach(ev => {
+        dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('dragging'); });
+    });
+    dropZone.addEventListener('drop', e => {
+        const f = e.dataTransfer.files[0];
+        if (f) { fileInput.files = e.dataTransfer.files; showPreview(f); }
+    });
+
+    form.addEventListener('submit', () => {
+        spinner.style.display = 'block';
+        btnText.textContent = 'Analyzing...';
+        btn.disabled = true;
+    });
+</script>
+
+</body>
+</html>

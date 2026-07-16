@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomato - Late Blight</title>
+ <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>Tomato - Late Blight</header>
+    <main>
+        <section>
+            <h2>What is Late Blight on Tomato?</h2>
+            <p>Late Blight is a serious disease caused by the oomycete <em>Phytophthora infestans</em>, which causes rapid wilting, brown spots, and decay of leaves, stems, and fruit.</p>
+           <img src="{{url_for('static',filename = 'images/TomatoLateblight.jpg' )}}" alt="TomatoLateblight" style="width:500px;height:500px;">      </section>
+        <section>
+            <h2>Symptoms of Late Blight</h2>
+            <ul>
+                <li>Dark, water-soaked lesions on leaves and stems.</li>
+                <li>Brown patches on tomato fruit.</li>
+                <li>Rapid plant collapse and death under favorable conditions.</li>
+            </ul>
+        </section>
+        <section>
+           <h2>Causes</h2>
+<ul>
+    <li>Infected plant material left in the field, leading to further contamination.</li>
+    <li>Lack of effective systemic fungicide treatment allowing disease spread.</li>
+    <li>Poor airflow and excessive overhead watering promoting fungal infections.</li>
+</ul>
+
+        </section>
+    </main>
+    <footer>
+        <p>For more information, consult agricultural extension services or plant pathologists.</p>
+    </footer>
+</body>
+</html>

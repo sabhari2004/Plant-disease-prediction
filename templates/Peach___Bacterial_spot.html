@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peach - Bacterial Spot</title>
+   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>Peach - Bacterial Spot</header>
+    <main>
+        <section>
+            <h2>What is Bacterial Spot?</h2>
+            <p>Bacterial Spot is caused by the bacterium <em>Xanthomonas campestris</em>, affecting peach trees and causing leaf, fruit, and twig lesions.</p>
+            <img src="{{url_for('static',filename = 'images/PeachBacterialspot.jpg' )}}" alt="PeachBacterialspot disease" style="width:500px;height:500px;">
+      </section>
+        <section>
+            <h2>Symptoms of Bacterial Spot</h2>
+            <ul>
+                <li>Small, dark lesions on leaves, often surrounded by yellow halos.</li>
+                <li>Lesions on fruit that become sunken and deformed.</li>
+                <li>Premature leaf drop and dieback of twigs.</li>
+            </ul>
+        </section>
+        <section>
+         <h2>Causes</h2>
+<ul>
+    <li>Bacterial infection spreading due to lack of early protection.</li>
+    <li>Infected leaves and fruit remaining on the tree, leading to further contamination.</li>
+    <li>Poor spacing and inadequate air circulation causing prolonged leaf wetness.</li>
+</ul>
+
+        </section>
+    </main>
+    <footer>
+        <p>For more information, consult agricultural extension services or plant pathologists.</p>
+    </footer>
+</body>
+</html>

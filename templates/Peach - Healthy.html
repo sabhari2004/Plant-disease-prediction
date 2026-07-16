@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peach - Healthy</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>Peach - Healthy</header>
+    <main>
+        <section>
+            <h2>What is a Healthy Peach Tree?</h2>
+            <p>A healthy peach tree has vibrant leaves, is free from disease, and produces high-quality fruit.</p>
+          <img src="{{url_for('static',filename = 'images/Peachhealthy.jpg' )}}" alt="Peachhealthy" style="width:500px;height:500px;">
+       </section>
+        <section>
+            <h2>Tips for Healthy Peach Growth</h2>
+            <ul>
+                <li>Ensure proper irrigation and well-drained soil.</li>
+                <li>Regularly prune to maintain tree structure.</li>
+                <li>Control pests and diseases promptly.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>For best results, consult with local agricultural experts.</p>
+    </footer>
+</body>
+</html>

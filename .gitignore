@@ -1,0 +1,55 @@
+# ── Python ──────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.pyc
+
+# ── Virtual Environments ─────────────────────────────────────────
+.venv/
+.venv1/
+.venv_tf/
+venv/
+env/
+ENV/
+
+# ── Keras / TensorFlow Model Files ──────────────────────────────
+# Model weights are large (~40MB) - download separately from releases
+model.h5
+model.keras
+my_model.weights.h5
+my_model_weights.h5
+*.weights.h5
+
+# ── Dataset ─────────────────────────────────────────────────────
+# The full PlantVillage dataset is large - download from Kaggle
+# Only the test folder with 42 sample images is tracked
+Dataset/train/
+Dataset/valid/
+
+# ── Uploaded User Images ─────────────────────────────────────────
+static/upload/*
+!static/upload/.gitkeep
+
+# ── IDE & Editor ─────────────────────────────────────────────────
+.idea/
+.vscode/
+*.suo
+*.user
+*.sln.docstates
+
+# ── OS Files ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs & Temp ──────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+New Texterrornt.txt
+1.5.2
+
+# ── Generated Evaluation Results ─────────────────────────────────
+evaluation_results.json

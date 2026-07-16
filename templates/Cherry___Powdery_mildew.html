@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cherry Powdery Mildew</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+  <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>Cherry Powdery Mildew</header>
+    <main>
+        <section>
+            <h2>What is Cherry Powdery Mildew?</h2>
+            <p>Cherry Powdery Mildew is a fungal disease that causes white powdery spots on leaves, reducing fruit quality.</p>
+            <img src="{{url_for('static',filename = 'images/CherryPowderymildew.JPG' )}}" alt="CherryPowderymildew disease" style="width:500px;height:500px;">
+       </section>
+        <section>
+            <h2>Causes of Cherry Powdery Mildew</h2>
+            <ul>
+                <li>Caused by the fungus <em>Podosphaera clandestina</em>.</li>
+                <li>Spreads in warm, dry conditions.</li>
+                <li>Affects leaves, shoots, and fruit.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>For disease control, monitor humidity levels and apply fungicides if needed.</p>
+    </footer>
+</body>
+</html>

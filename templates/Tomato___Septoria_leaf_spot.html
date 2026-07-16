@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomato - Septoria Leaf Spot</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>Tomato - Septoria Leaf Spot</header>
+    <main>
+        <section>
+            <h2>What is Septoria Leaf Spot on Tomato?</h2>
+            <p>Septoria Leaf Spot is a fungal disease caused by <em>Septoria lycopersici</em>, which causes circular spots with dark edges on tomato leaves, reducing photosynthesis.</p>
+           <img src="{{url_for('static',filename = 'images/TomatoSeptorialeafspot.jpg' )}}" alt="TomatoSeptorialeafspot" style="width:500px;height:500px;">
+      </section>
+        <section>
+            <h2>Symptoms of Septoria Leaf Spot</h2>
+            <ul>
+                <li>Small, circular lesions with dark borders on the leaves.</li>
+                <li>Yellowing around the lesions, leading to leaf drop.</li>
+                <li>Decreased fruit quality and plant vigor due to lost foliage.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Causes</h2>
+<ul>
+    <li>Infected leaves left on the plant, contributing to further spread of the disease.</li>
+    <li>Failure to apply effective fungicides, allowing fungal growth.</li>
+    <li>Lack of crop rotation and poor spacing, leading to inadequate air circulation and disease development.</li>
+</ul>
+
+        </section>
+    </main>
+    <footer>
+        <p>For more information, consult agricultural extension services or plant pathologists.</p>
+    </footer>
+</body>
+</html>

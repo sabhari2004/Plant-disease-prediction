@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Scab Disease</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .disease-image {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid black;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        Apple Scab Disease
+    </header>
+    <main>
+        <section>
+            <h2>What is Apple Scab?</h2>
+            <p>Apple scab is a fungal disease caused by <em>Venturia inaequalis</em>. It primarily affects apple trees, leading to dark, scabby lesions on leaves and fruit.</p>
+            <img src="{{url_for('static',filename = 'images/AppleApplescab.JPG' )}}" alt="AppleApplescab disease" style="width:500px;height:500px;">
+
+        </section>
+        <section>
+            <h2>Causes of Apple Scab</h2>
+            <ul>
+                <li>Caused by the fungus <em>Venturia inaequalis</em>.</li>
+                <li>Thrives in cool, wet weather.</li>
+                <li>Spreads through spores carried by wind and rain.</li>
+                <li>Overwinters in fallen leaves and infected plant material.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>For more information, consult agricultural extension services or plant pathologists.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grape - Black Rot</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>Grape - Black Rot</header>
+    <main>
+        <section>
+            <h2>What is Black Rot?</h2>
+            <p>Black Rot is a fungal disease caused by <em>Guignardia bidwellii</em>, affecting grape vines and causing decay of fruit.</p>
+           <img src="{{url_for('static',filename = 'images/GrapeBlackrot.jpg' )}}" alt="GrapeBlackrot disease" style="width:500px;height:500px;">
+   </section>
+        <section>
+            <h2>Symptoms of Black Rot</h2>
+            <ul>
+                <li>Dark, sunken lesions on grapes and leaves.</li>
+                <li>Fruit becomes shriveled and blackened.</li>
+                <li>Defoliation can occur in severe cases.</li>
+            </ul>
+        </section>
+        <section>
+           <h2>Causes</h2>
+<ul>
+    <li>Fungal infections developing early in the growing season.</li>
+    <li>Infected fruit and leaves spreading disease in the vineyard.</li>
+    <li>Poor vineyard sanitation allowing pathogens to thrive.</li>
+</ul>
+
+        </section>
+    </main>
+    <footer>
+        <p>For more information, consult agricultural extension services or plant pathologists.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potato - Late Blight</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>Potato - Late Blight</header>
+    <main>
+        <section>
+            <h2>What is Late Blight on Potato?</h2>
+            <p>Late Blight is caused by the fungus <em>Phytophthora infestans</em>, which affects potato plants, leading to rapid decay of leaves, stems, and tubers.</p>
+            <img src="{{url_for('static',filename = 'images/PotatoLateblight.jpg' )}}" alt="PotatoLateblight" style="width:500px;height:500px;">
+      </section>
+        <section>
+            <h2>Symptoms of Late Blight</h2>
+            <ul>
+                <li>Large, dark lesions with a water-soaked appearance on leaves.</li>
+                <li>White fungal growth on the underside of affected leaves.</li>
+                <li>Rapid wilting and death of the plant if left uncontrolled.</li>
+            </ul>
+        </section>
+        <section>
+           <h2>Causes</h2>
+<ul>
+    <li>Fungal infections due to lack of protective measures.</li>
+    <li>Infected plants and tubers left in the field, spreading disease.</li>
+    <li>Poor airflow and improper field management practices promoting disease development.</li>
+</ul>
+
+        </section>
+    </main>
+    <footer>
+        <p>For more information, consult agricultural extension services or plant pathologists.</p>
+    </footer>
+</body>
+</html>

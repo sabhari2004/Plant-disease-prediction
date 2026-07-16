@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potato - Early Blight</title>
+ <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css" integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        main {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 50%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>Potato - Early Blight</header>
+    <main>
+        <section>
+            <h2>What is Early Blight on Potato?</h2>
+            <p>Early Blight is caused by the fungus <em>Alternaria solani</em>, resulting in dark, concentric lesions on potato leaves and stems.</p>
+            <img src="{{url_for('static',filename = 'images/PotatoEarlyblight.jpg' )}}" alt="PotatoEarlyblight" style="width:500px;height:500px;">
+      </section>
+        <section>
+            <h2>Symptoms of Early Blight</h2>
+            <ul>
+                <li>Dark, circular lesions with concentric rings on older leaves.</li>
+                <li>Yellowing around the lesions.</li>
+                <li>Premature leaf drop, which affects photosynthesis.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Causes</h2>
+<ul>
+    <li>Fungal infections spreading due to lack of prevention.</li>
+    <li>Infected leaves and debris left in the field, allowing disease to spread.</li>
+    <li>Poor crop rotation and improper spacing, leading to inadequate air circulation.</li>
+</ul>
+
+        </section>
+    </main>
+    <footer>
+        <p>For more information, consult agricultural extension services or plant pathologists.</p>
+    </footer>
+</body>
+</html>
