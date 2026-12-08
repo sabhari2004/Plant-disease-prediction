@@ -31,12 +31,12 @@ CLASSES = [
     "Cherry___healthy",
     "Corn___Cercospora_leaf_spot",
     "Corn___Common_rust",
-    "Corn___healthy",
     "Corn___Northern_Leaf_Blight",
+    "Corn___healthy",
     "Grape___Black_rot",
     "Grape___Esca",
-    "Grape___healthy",
     "Grape___Leaf_blight",
+    "Grape___healthy",
     "Orange___Haunglongbing",
     "Peach___Bacterial_spot",
     "Peach___healthy",
@@ -52,7 +52,6 @@ CLASSES = [
     "Strawberry___healthy",
     "Tomato___Bacterial_spot",
     "Tomato___Early_blight",
-    "Tomato___healthy",
     "Tomato___Late_blight",
     "Tomato___Leaf_Mold",
     "Tomato___Septoria_leaf_spot",
@@ -60,6 +59,7 @@ CLASSES = [
     "Tomato___Target_Spot",
     "Tomato___Yellow_Leaf_Curl_Virus",
     "Tomato___mosaic_virus",
+    "Tomato___healthy",
 ]
 
 # ── Ground truth labels derived from filenames ──────────────────────────────
@@ -94,39 +94,81 @@ GROUND_TRUTH = {
     "TomatoEarlyBlight5.JPG": 29,
     "TomatoEarlyBlight6.JPG": 29,
     # Tomato Healthy
-    "TomatoHealthy1.JPG": 30,
-    "TomatoHealthy2.JPG": 30,
-    "TomatoHealthy3.JPG": 30,
-    "TomatoHealthy4.JPG": 30,
+    "TomatoHealthy1.JPG": 37,
+    "TomatoHealthy2.JPG": 37,
+    "TomatoHealthy3.JPG": 37,
+    "TomatoHealthy4.JPG": 37,
     # Tomato Yellow Curl Virus
-    "TomatoYellowCurlVirus1.JPG": 36,
-    "TomatoYellowCurlVirus2.JPG": 36,
-    "TomatoYellowCurlVirus3.JPG": 36,
-    "TomatoYellowCurlVirus4.JPG": 36,
-    "TomatoYellowCurlVirus5.JPG": 36,
-    "TomatoYellowCurlVirus6.JPG": 36,
+    "TomatoYellowCurlVirus1.JPG": 35,
+    "TomatoYellowCurlVirus2.JPG": 35,
+    "TomatoYellowCurlVirus3.JPG": 35,
+    "TomatoYellowCurlVirus4.JPG": 35,
+    "TomatoYellowCurlVirus5.JPG": 35,
+    "TomatoYellowCurlVirus6.JPG": 35,
     # Tomato disease variants
     "Tomato___Bacterial_spot (1).JPG": 28,
     "Tomato___Early_blight (1).JPG":   29,
-    "Tomato___Late_blight (1).JPG":    31,
-    "Tomato___Leaf_Mold (1).JPG":      32,
-    "Tomato___Septoria_leaf_spot (1).JPG": 33,
-    "Tomato___Spider_mites Two-spotted_spider_mite (1).JPG": 34,
-    "Tomato___Tomato_Yellow_Leaf_Curl_Virus (1).JPG": 36,
-    "Tomato___Tomato_mosaic_virus (1).JPG": 37,
-    "Tomato___healthy (6).JPG": 30,
+    "Tomato___Late_blight (1).JPG":    30,
+    "Tomato___Leaf_Mold (1).JPG":      31,
+    "Tomato___Septoria_leaf_spot (1).JPG": 32,
+    "Tomato___Spider_mites Two-spotted_spider_mite (1).JPG": 33,
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus (1).JPG": 35,
+    "Tomato___Tomato_mosaic_virus (1).JPG": 36,
+    "Tomato___healthy (6).JPG": 37,
 }
 
 # ── Try loading real model ──────────────────────────────────────────────────
+WEIGHTS_PATH = os.path.join(BASE_DIR, "my_model.weights.h5")
+
+def _build_cnn_from_keras3_weights(weights_path):
+    """Reconstruct the 3-block CNN and load Keras 3 `.weights.h5` tensors on TF 2.x."""
+    import h5py
+    import numpy as np
+    from tensorflow.keras.models import Sequential
+    from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Input, Dropout
+
+    cnn = Sequential([
+        Input(shape=(128, 128, 3)),
+        Conv2D(32, (3, 3), activation="relu", name="conv2d"),
+        MaxPooling2D(pool_size=(2, 2)),
+        Conv2D(64, (3, 3), activation="relu", name="conv2d_1"),
+        MaxPooling2D(pool_size=(2, 2)),
+        Conv2D(128, (3, 3), activation="relu", name="conv2d_2"),
+        MaxPooling2D(pool_size=(2, 2)),
+        Flatten(),
+        Dense(units=128, activation="relu", name="dense"),
+        Dropout(0.5),
+        Dense(units=38, activation="softmax", name="dense_1"),
+    ])
+    with h5py.File(weights_path, "r") as f:
+        for lname in ("conv2d", "conv2d_1", "conv2d_2", "dense", "dense_1"):
+            cnn.get_layer(lname).set_weights([
+                np.array(f[f"layers/{lname}/vars/0"]),
+                np.array(f[f"layers/{lname}/vars/1"]),
+            ])
+    return cnn
+
 model = None
 USE_REAL_MODEL = False
 try:
     from tensorflow.keras.models import load_model
     import numpy as np
     if os.path.exists(MODEL_PATH):
-        model = load_model(MODEL_PATH)
+        try:
+            model = load_model(MODEL_PATH)
+            USE_REAL_MODEL = True
+            print("[INFO] Real CNN model loaded from model.keras.")
+        except Exception:
+            if os.path.exists(WEIGHTS_PATH):
+                model = _build_cnn_from_keras3_weights(WEIGHTS_PATH)
+                USE_REAL_MODEL = True
+                print("[INFO] Real CNN model loaded from my_model.weights.h5.")
+            else:
+                raise
+    elif os.path.exists(WEIGHTS_PATH):
+        model = _build_cnn_from_keras3_weights(WEIGHTS_PATH)
         USE_REAL_MODEL = True
-        print("[INFO] Real CNN model loaded.")
+        print("[INFO] Real CNN model loaded from my_model.weights.h5.")
 except Exception as e:
     print(f"[INFO] No TensorFlow ({e}). Using heuristic engine.")
 
@@ -163,9 +205,9 @@ def predict(img_path):
         arr = img_to_array(img)/255.0
         arr = np.expand_dims(arr, axis=0)
         result = model.predict(arr, verbose=0)
-        return int(result.argmax())
+        return int(result.argmax()), round(float(result.max()) * 100, 2)
     else:
-        return analyze_image_colors(img_path)
+        return analyze_image_colors(img_path), None
 
 # ── Run Evaluation ──────────────────────────────────────────────────────────
 print("\n" + "="*70)
@@ -188,22 +230,26 @@ for fname, true_idx in sorted(GROUND_TRUTH.items()):
     if not os.path.exists(img_path):
         continue
 
-    pred_idx = predict(img_path)
+    pred_idx, confidence = predict(img_path)
     true_name = CLASSES[true_idx]
     pred_name = CLASSES[pred_idx] if pred_idx < len(CLASSES) else f"Unknown({pred_idx})"
     is_correct = (pred_idx == true_idx)
 
     symbol = "CORRECT" if is_correct else "WRONG  "
-    print(f"{fname:<55} {true_name:<28} {pred_name:<28} [{symbol}]")
+    conf_str = f" ({confidence:.1f}%)" if confidence is not None else ""
+    print(f"{fname:<55} {true_name:<28} {pred_name:<28} [{symbol}]{conf_str}")
 
-    results.append({
+    entry = {
         "filename": fname,
         "true_index": true_idx,
         "true_class": true_name,
         "pred_index": pred_idx,
         "pred_class": pred_name,
-        "correct": is_correct
-    })
+        "correct": is_correct,
+    }
+    if confidence is not None:
+        entry["confidence_pct"] = confidence
+    results.append(entry)
     if is_correct:
         correct += 1
         per_class_correct[true_name] += 1

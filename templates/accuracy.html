@@ -153,7 +153,7 @@
     <div class="metrics-grid">
         <div class="metric-card">
             <div class="metric-val val-green">{{ overall_accuracy }}%</div>
-            <div class="metric-lbl">Heuristic Accuracy<br>(Color Analysis)</div>
+            <div class="metric-lbl">{% if eval_mode == 'real_cnn' %}CNN Test Accuracy<br>({{ correct_predictions }}/{{ total_images }} Correct){% else %}Heuristic Accuracy<br>(Color Analysis){% endif %}</div>
         </div>
         <div class="metric-card">
             <div class="metric-val val-gold">~95%</div>
@@ -170,14 +170,24 @@
     </div>
 
     <!-- ALERT -->
+    {% if eval_mode == 'real_cnn' %}
+    <div class="alert alert-info">
+        <div class="alert-icon">✅</div>
+        <div>
+            <strong>Current Mode: Real CNN Model (TensorFlow)</strong><br>
+            Evaluated on the <strong>{{ total_images }}</strong> labeled test images in <code>Dataset/test/</code>:
+            <strong>{{ correct_predictions }}/{{ total_images }}</strong> correct (<strong>{{ overall_accuracy }}%</strong> accuracy).
+        </div>
+    </div>
+    {% else %}
     <div class="alert alert-warn">
         <div class="alert-icon">⚠️</div>
         <div>
             <strong>Current Mode: Heuristic Color Analysis (Demo)</strong><br>
             The app is running a simple color-ratio heuristic instead of the real CNN model because
-            TensorFlow is not yet available for Python 3.14. The heuristic achieves
+            TensorFlow is not available in the active Python environment. The heuristic achieves
             <strong>{{ overall_accuracy }}%</strong> on real images — this is expected and honest.
-            The real CNN (trained on 54K+ PlantVillage images) achieves <strong>~95%</strong> accuracy.
+            The real CNN (trained on 54K+ PlantVillage images) achieves <strong>92.86%</strong> on the 42 test images (~95% benchmark).
         </div>
     </div>
 
@@ -185,15 +195,16 @@
         <div class="alert-icon">💡</div>
         <div>
             <strong>To Enable Real CNN Predictions:</strong>
-            Install Python 3.11 → create a virtual environment → <code>pip install tensorflow flask pillow numpy</code> →
-            run <code>python app.py</code>. The app auto-detects and loads <code>model.keras</code>.
+            Install Python 3.10 → <code>pip install -r requirements.txt</code> →
+            run <code>python app.py</code>. The app auto-detects and loads <code>model.keras</code> / <code>my_model.weights.h5</code>.
         </div>
     </div>
+    {% endif %}
 
     <!-- PER-CLASS + CNN COMPARISON -->
     <div class="two-col">
         <div class="panel">
-            <h2>Per-Class Accuracy (Heuristic)</h2>
+            <h2>Per-Class Accuracy ({% if eval_mode == 'real_cnn' %}Real CNN{% else %}Heuristic{% endif %})</h2>
             {% for cls, acc in per_class %}
             <div class="acc-row">
                 <div class="acc-label">
@@ -221,7 +232,7 @@
                     <tr><td>Training Loss (Final)</td><td><strong>0.23</strong></td><td><span class="badge badge-green">Low</span></td></tr>
                     <tr><td>Validation Loss</td><td><strong>0.44</strong></td><td><span class="badge badge-yellow">Good</span></td></tr>
                     <tr><td>Epochs Trained</td><td><strong>50</strong></td><td><span class="badge badge-green">Complete</span></td></tr>
-                    <tr><td>Heuristic Demo Accuracy</td><td><strong>{{ overall_accuracy }}%</strong></td><td><span class="badge badge-red">Demo Only</span></td></tr>
+                    <tr><td>Test Set (42 images, Evaluated)</td><td><strong>{{ overall_accuracy }}% ({{ correct_predictions }}/{{ total_images }})</strong></td><td><span class="badge {% if eval_mode == 'real_cnn' %}badge-green{% else %}badge-red{% endif %}">{% if eval_mode == 'real_cnn' %}Real CNN{% else %}Demo Only{% endif %}</span></td></tr>
                     <tr><td>Classes</td><td><strong>38</strong></td><td><span class="badge badge-green">Full Dataset</span></td></tr>
                     <tr><td>Training Samples</td><td><strong>54,303</strong></td><td><span class="badge badge-green">PlantVillage</span></td></tr>
                     <tr><td>Model Size</td><td><strong>~40 MB</strong></td><td><span class="badge badge-green">Saved</span></td></tr>
@@ -240,6 +251,7 @@
                     <th>Image Filename</th>
                     <th>True Class</th>
                     <th>Predicted Class</th>
+                    <th>Confidence</th>
                     <th>Result</th>
                 </tr>
             </thead>
@@ -252,6 +264,7 @@
                     <td style="color:{% if r.correct %}var(--accent){% else %}var(--red){% endif %}">
                         {{ r.pred_class | replace("___", " – ") | replace("_", " ") }}
                     </td>
+                    <td style="color:#a7d5b3">{% if r.confidence_pct is defined %}{{ r.confidence_pct }}%{% else %}—{% endif %}</td>
                     <td>
                         {% if r.correct %}
                         <span class="tag-correct">✔ CORRECT</span>

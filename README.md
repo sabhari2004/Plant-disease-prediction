@@ -41,7 +41,7 @@ Result page: disease name + symptoms + causes + treatments
 | **Crop Species** | 14 |
 | **Model Architecture** | Custom CNN (3 Conv layers) |
 | **Model Size** | ~40 MB |
-| **CNN Accuracy** | ~95% on test set |
+| **CNN Accuracy** | 92.86% (39/42 test images), ~95% benchmark |
 | **Framework** | TensorFlow / Keras |
 | **Web Server** | Flask 3.1 |
 
@@ -169,14 +169,39 @@ Input (128×128×3)
 
 ---
 
-## 📈 Accuracy
+## 📈 Accuracy & Test Predictions
 
 | Metric | Value |
 |---|---|
 | Training Accuracy | ~98.2% |
 | Validation Accuracy | ~95.7% |
-| Test Set Accuracy | ~95% |
+| **Evaluated Test Accuracy (`Dataset/test/`)** | **92.86% (39 / 42 correct)** |
 
+### Per-Class Test Accuracy (42 Labeled Images)
+
+| Class | Samples | Correct | Accuracy |
+|---|---:|---:|---:|
+| `Apple___Cedar_apple_rust` | 4 | 4 | 100.0% |
+| `Corn___Common_rust` | 3 | 3 | 100.0% |
+| `Potato___healthy` | 2 | 2 | 100.0% |
+| `Tomato___Bacterial_spot` | 1 | 1 | 100.0% |
+| `Tomato___Late_blight` | 1 | 1 | 100.0% |
+| `Tomato___Leaf_Mold` | 1 | 1 | 100.0% |
+| `Tomato___Septoria_leaf_spot` | 1 | 1 | 100.0% |
+| `Tomato___Spider_mites` | 1 | 1 | 100.0% |
+| `Tomato___Yellow_Leaf_Curl_Virus` | 7 | 7 | 100.0% |
+| `Tomato___healthy` | 5 | 5 | 100.0% |
+| `Tomato___mosaic_virus` | 1 | 1 | 100.0% |
+| `Tomato___Early_blight` | 7 | 6 | 85.7% |
+| `Potato___Early_blight` | 5 | 4 | 80.0% |
+| `Apple___Apple_scab` | 3 | 2 | 66.7% |
+
+### Misclassifications (3 / 42)
+- `AppleScab3.JPG` (`Apple___Apple_scab`) → predicted `Potato___Early_blight` (99.08% confidence)
+- `PotatoEarlyBlight3.JPG` (`Potato___Early_blight`) → predicted `Potato___healthy` (64.88% confidence)
+- `TomatoEarlyBlight2.JPG` (`Tomato___Early_blight`) → predicted `Tomato___Late_blight` (50.58% confidence)
+
+Full per-image predictions and confidence scores are stored in [evaluation_results.json](evaluation_results.json).
 View the live accuracy dashboard at **http://127.0.0.1:5000/accuracy**
 
 ---

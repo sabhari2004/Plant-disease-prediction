@@ -1,24 +1,28 @@
-# Plant Leaf Disease Prediction - Dependencies
-# Install with: pip install -r requirements.txt
-# Note: TensorFlow requires Python 3.11 or lower (not yet available for Python 3.14)
+# Plant Leaf Disease Prediction - Optimized Dependencies
+# Targeted for Python 3.10.11 and native Windows GPU acceleration
+
+# Package Manager
+pip>=23.0.0
 
 # Web Framework
 Flask>=3.1.0
 Werkzeug>=3.1.0
 
-# Deep Learning (requires Python 3.11 or lower)
-tensorflow>=2.10.0
+# Deep Learning
+# Pinned to 2.10.0: The last version to support native Windows GPU acceleration.
+tensorflow==2.10.0
 
 # Image Processing
 Pillow>=9.0.0
 opencv-python>=4.5.0
 
 # Numerical Computing
-numpy>=1.23.0
+# Capped below 2.0.0 to prevent compatibility breaks with TensorFlow 2.10
+numpy>=1.23.0,<2.0.0
 
-# Data Analysis (optional, for evaluation scripts)
+# Data Analysis (optional)
 pandas>=1.5.0
 scikit-learn>=1.1.0
 
-# Visualization (optional, for DFD scripts)
+# Visualization (optional)
 matplotlib>=3.5.0

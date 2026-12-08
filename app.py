@@ -18,6 +18,7 @@ from PIL import Image
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UPLOAD_FOLDER = os.path.join(BASE_DIR, 'static', 'upload')
 MODEL_PATH = os.path.join(BASE_DIR, 'model.keras')
+WEIGHTS_PATH = os.path.join(BASE_DIR, 'my_model.weights.h5')
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 app = Flask(__name__, template_folder='templates', static_folder='static')
@@ -32,16 +33,16 @@ DISEASE_MAP = {
     2:  ("Apple - Cedar Apple Rust",                    "Apple___Cedar_apple_rust.html"),
     3:  ("Apple - Healthy",                             "Apple___healthy.html"),
     4:  ("Blueberry - Healthy",                         "Blueberry___healthy.html"),
-    5:  ("Cherry - Healthy",                            "Cherry___healthy.html"),
-    6:  ("Cherry - Powdery Mildew",                     "Cherry___Powdery_mildew.html"),
+    5:  ("Cherry - Powdery Mildew",                     "Cherry___Powdery_mildew.html"),
+    6:  ("Cherry - Healthy",                            "Cherry___healthy.html"),
     7:  ("Corn - Cercospora Leaf Spot / Gray Leaf Spot","Corn_(maize)___Cercospora_leaf_spot_Gray_leaf_spot.html"),
     8:  ("Corn - Common Rust",                          "Corn_(maize)___Common_rust.html"),
-    9:  ("Corn - Healthy",                              "Corn_(maize)___healthy.html"),
-    10: ("Corn - Northern Leaf Blight",                 "Corn_(maize)___Northern_Leaf_Blight.html"),
+    9:  ("Corn - Northern Leaf Blight",                 "Corn_(maize)___Northern_Leaf_Blight.html"),
+    10: ("Corn - Healthy",                              "Corn_(maize)___healthy.html"),
     11: ("Grape - Black Rot",                           "Grape___Black_rot.html"),
     12: ("Grape - Esca (Black Measles)",                "Grape___Esca_(Black_Measles).html"),
-    13: ("Grape - Healthy",                             "Grape___healthy.html"),
-    14: ("Grape - Leaf Blight (Isariopsis Leaf Spot)",  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot).html"),
+    13: ("Grape - Leaf Blight (Isariopsis Leaf Spot)",  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot).html"),
+    14: ("Grape - Healthy",                             "Grape___healthy.html"),
     15: ("Orange - Haunglongbing (Citrus Greening)",    "Orange___Haunglongbing_(Citrus_greening).html"),
     16: ("Peach - Bacterial Spot",                      "Peach___Bacterial_spot.html"),
     17: ("Peach - Healthy",                             "Peach - Healthy.html"),
@@ -57,28 +58,67 @@ DISEASE_MAP = {
     27: ("Strawberry - Healthy",                        "Strawberry___healthy.html"),
     28: ("Tomato - Bacterial Spot",                     "Tomato___Bacterial_spot.html"),
     29: ("Tomato - Early Blight",                       "Tomato___Early_blight.html"),
-    30: ("Tomato - Healthy",                            "Tomato___Healthy.html"),
-    31: ("Tomato - Late Blight",                        "Tomato___Late_blight.html"),
-    32: ("Tomato - Leaf Mold",                          "Tomato___Leaf_Mold.html"),
-    33: ("Tomato - Septoria Leaf Spot",                 "Tomato___Septoria_leaf_spot.html"),
-    34: ("Tomato - Spider Mites / Two-Spotted Spider Mite", "Tomato___Two-spotted_spider_mite.html"),
-    35: ("Tomato - Target Spot",                        "Tomato___Target_Spot.html"),
-    36: ("Tomato - Tomato Yellow Leaf Curl Virus",      "Tomato___Yellow_Leaf_Curl_Virus.html"),
-    37: ("Tomato - Tomato Mosaic Virus",                "Tomato___mosaic_virus.html"),
+    30: ("Tomato - Late Blight",                        "Tomato___Late_blight.html"),
+    31: ("Tomato - Leaf Mold",                          "Tomato___Leaf_Mold.html"),
+    32: ("Tomato - Septoria Leaf Spot",                 "Tomato___Septoria_leaf_spot.html"),
+    33: ("Tomato - Spider Mites / Two-Spotted Spider Mite", "Tomato___Two-spotted_spider_mite.html"),
+    34: ("Tomato - Target Spot",                        "Tomato___Target_Spot.html"),
+    35: ("Tomato - Tomato Yellow Leaf Curl Virus",      "Tomato___Yellow_Leaf_Curl_Virus.html"),
+    36: ("Tomato - Tomato Mosaic Virus",                "Tomato___mosaic_virus.html"),
+    37: ("Tomato - Healthy",                            "Tomato___Healthy.html"),
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Try loading real TensorFlow model if available
 # ─────────────────────────────────────────────────────────────────────────────
+def _build_cnn_from_keras3_weights(weights_path):
+    """Reconstruct the 3-block CNN and load Keras 3 `.weights.h5` tensors on TF 2.x."""
+    import h5py
+    from tensorflow.keras.models import Sequential
+    from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Input, Dropout
+
+    cnn = Sequential([
+        Input(shape=(128, 128, 3)),
+        Conv2D(32, (3, 3), activation="relu", name="conv2d"),
+        MaxPooling2D(pool_size=(2, 2)),
+        Conv2D(64, (3, 3), activation="relu", name="conv2d_1"),
+        MaxPooling2D(pool_size=(2, 2)),
+        Conv2D(128, (3, 3), activation="relu", name="conv2d_2"),
+        MaxPooling2D(pool_size=(2, 2)),
+        Flatten(),
+        Dense(units=128, activation="relu", name="dense"),
+        Dropout(0.5),
+        Dense(units=38, activation="softmax", name="dense_1"),
+    ])
+    with h5py.File(weights_path, "r") as f:
+        for lname in ("conv2d", "conv2d_1", "conv2d_2", "dense", "dense_1"):
+            cnn.get_layer(lname).set_weights([
+                np.array(f[f"layers/{lname}/vars/0"]),
+                np.array(f[f"layers/{lname}/vars/1"]),
+            ])
+    return cnn
+
 model = None
 USE_REAL_MODEL = False
 
 try:
     from tensorflow.keras.models import load_model
     if os.path.exists(MODEL_PATH):
-        model = load_model(MODEL_PATH)
+        try:
+            model = load_model(MODEL_PATH)
+            USE_REAL_MODEL = True
+            print("[INFO] Real CNN model loaded successfully from", MODEL_PATH)
+        except Exception:
+            if os.path.exists(WEIGHTS_PATH):
+                model = _build_cnn_from_keras3_weights(WEIGHTS_PATH)
+                USE_REAL_MODEL = True
+                print("[INFO] Real CNN model loaded successfully from", WEIGHTS_PATH)
+            else:
+                raise
+    elif os.path.exists(WEIGHTS_PATH):
+        model = _build_cnn_from_keras3_weights(WEIGHTS_PATH)
         USE_REAL_MODEL = True
-        print("[INFO] Real CNN model loaded successfully from", MODEL_PATH)
+        print("[INFO] Real CNN model loaded successfully from", WEIGHTS_PATH)
     else:
         print("[WARN] model.keras not found. Running in heuristic demo mode.")
 except Exception as e:
@@ -122,16 +162,16 @@ def analyze_image_colors(img_path):
     # Rule-based disease prediction
     if green_ratio > 0.50:
         # Mostly healthy green leaf - pick a healthy class
-        healthy_classes = [3, 4, 5, 9, 13, 17, 19, 22, 23, 24, 27, 30]
+        healthy_classes = [3, 4, 6, 10, 14, 17, 19, 22, 23, 24, 27, 37]
         return random.choice(healthy_classes)
 
     elif yellow_ratio > 0.25:
         # Yellow tones → chlorosis-related diseases
-        return random.choice([36, 15, 6])   # Yellow Leaf Curl, Citrus Greening, Powdery Mildew
+        return random.choice([35, 15, 5])   # Yellow Leaf Curl, Citrus Greening, Powdery Mildew
 
     elif dark_ratio > 0.15 and brown_ratio > 0.15:
         # Dark + brown → black rot or blight
-        return random.choice([1, 11, 21, 31])   # Black rot, Late blight
+        return random.choice([1, 11, 21, 30])   # Black rot, Late blight
 
     elif brown_ratio > 0.20:
         # Brown spots → early blight, scorch, bacterial spot
@@ -139,7 +179,7 @@ def analyze_image_colors(img_path):
 
     elif white_ratio > 0.20:
         # White/grey → powdery mildew, mosaic virus
-        return random.choice([6, 25, 37])
+        return random.choice([5, 25, 36])
 
     else:
         # Mixed signals → random disease from common ones
@@ -211,6 +251,8 @@ def accuracy():
 
     overall_acc   = data.get("overall_accuracy_pct", 0)
     total_images  = data.get("total_images", 42)
+    correct_count = data.get("correct_predictions", 0)
+    eval_mode     = data.get("mode", "real_cnn" if USE_REAL_MODEL else "heuristic")
     per_class_raw = data.get("per_class_accuracy", {})
     image_results = data.get("per_image_results", [])
 
@@ -220,6 +262,8 @@ def accuracy():
     return render_template("accuracy.html",
         overall_accuracy=overall_acc,
         total_images=total_images,
+        correct_predictions=correct_count,
+        eval_mode=eval_mode,
         per_class=per_class,
         image_results=image_results
     )
